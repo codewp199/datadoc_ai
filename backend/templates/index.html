@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataDoctor AI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <span class="pill">AI Debugging Copilot</span>
+        <h1>DataDoctor AI</h1>
+        <p class="hero-copy">
+          Upload a dataset, inspect why your model is underperforming, and get production-style recommendations like a senior ML engineer would give.
+        </p>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <span>Data Quality</span>
+          <strong>Leakage • Skew • Missingness</strong>
+        </div>
+        <div class="metric-card">
+          <span>Model Debugging</span>
+          <strong>Benchmark • Explain • Recommend</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <section class="panel upload-panel">
+        <div class="panel-header">
+          <h2>Analyze a dataset</h2>
+          <p>CSV only. Add your target and optional model metric for a deeper diagnosis.</p>
+        </div>
+
+        <form id="analyzeForm" class="form-grid">
+          <label class="field full-width file-drop">
+            <span>Dataset CSV</span>
+            <input id="file" name="file" type="file" accept=".csv" required />
+          </label>
+
+          <label class="field">
+            <span>Target column</span>
+            <input id="target" name="target" type="text" placeholder="e.g. churn, target, label" />
+          </label>
+
+          <label class="field">
+            <span>Problem type</span>
+            <select id="problem_type" name="problem_type">
+              <option value="">Auto detect</option>
+              <option value="classification">Classification</option>
+              <option value="regression">Regression</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Your model metric name</span>
+            <input id="metric_name" name="metric_name" type="text" placeholder="accuracy, f1, r2" />
+          </label>
+
+          <label class="field">
+            <span>Your metric value</span>
+            <input id="metric_value" name="metric_value" type="number" step="0.0001" placeholder="0.74" />
+          </label>
+
+          <div class="actions full-width">
+            <button id="submitBtn" type="submit">Run AI Diagnosis</button>
+            <button id="loadSampleBtn" type="button" class="secondary">Use sample CSV path</button>
+          </div>
+        </form>
+
+        <div class="helper-note">
+          Sample file included in the download: <code>data/sample_customer_churn.csv</code>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="panel-header">
+          <h2>Diagnosis output</h2>
+          <p>Structured findings, benchmark signals, and model recommendations.</p>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">+</div>
+          <h3>No analysis yet</h3>
+          <p>Upload a dataset to generate root-cause findings, model recommendations, and benchmark signals.</p>
+        </div>
+
+        <div id="loadingState" class="loading-state hidden">
+          <div class="spinner"></div>
+          <p>Inspecting data quality, benchmarking baseline models, and preparing recommendations...</p>
+        </div>
+
+        <div id="results" class="hidden">
+          <div class="cards-row">
+            <div class="summary-card">
+              <span>Dataset Health Score</span>
+              <strong id="healthScore">--</strong>
+            </div>
+            <div class="summary-card">
+              <span>Problem Type</span>
+              <strong id="problemType">--</strong>
+            </div>
+            <div class="summary-card">
+              <span>Rows × Columns</span>
+              <strong id="shapeText">--</strong>
+            </div>
+          </div>
+
+          <div class="executive-box">
+            <h3>Executive Summary</h3>
+            <p id="executiveSummary"></p>
+          </div>
+
+          <div class="section-block">
+            <h3>Top Findings</h3>
+            <div id="findingsList" class="stack-list"></div>
+          </div>
+
+          <div class="dual-grid">
+            <div class="section-block">
+              <h3>Recommended Models</h3>
+              <div id="modelList" class="stack-list"></div>
+            </div>
+            <div class="section-block">
+              <h3>Dataset Profile</h3>
+              <div id="profileGrid" class="profile-grid"></div>
+            </div>
+          </div>
+
+          <div class="dual-grid">
+            <div class="section-block">
+              <h3>Benchmark Scores</h3>
+              <div id="benchmarkScores" class="stack-list"></div>
+            </div>
+            <div class="section-block">
+              <h3>Top Feature Signals</h3>
+              <div id="featureSignals" class="stack-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
